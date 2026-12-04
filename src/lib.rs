@@ -124,7 +124,8 @@ mod tests {
 
     #[test]
     fn primary_name_falls_back_to_the_first_name() {
-        let record = json!({"names": [{"value": "metre", "lang": "en"}, {"value": "mètre", "lang": "fr"}]});
+        let record =
+            json!({"names": [{"value": "metre", "lang": "en"}, {"value": "mètre", "lang": "fr"}]});
         assert_eq!(primary_name(&record, "en").unwrap()["value"], "metre");
         assert_eq!(names_for(&record, "fr").len(), 1);
     }
