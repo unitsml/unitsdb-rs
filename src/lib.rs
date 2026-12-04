@@ -91,3 +91,48 @@ pub fn find(kind: Lookup, key: &str) -> Option<&'static Value> {
 pub fn provenance() -> &'static Value {
     &dataset()["provenance"]
 }
+
+/// Names for one language, in dataset order.
+pub fn names_for<'a>(record: &'a Value, lang: &str) -> Vec<&'a Value> {
+    record
+        .get("names")
+        .and_then(Value::as_array)
+        .map(|names| {
+            names
+                .iter()
+                .filter(|name| name.get("lang").and_then(Value::as_str) == Some(lang))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+/// The primary name for one language: an explicit `primary` wins,
+/// otherwise the first name for the language.
+pub fn primary_name<'a>(record: &'a Value, lang: &str) -> Option<&'a Value> {
+    let names = names_for(record, lang);
+    names
+        .iter()
+        .find(|name| name.get("primary").and_then(Value::as_bool) == Some(true))
+        .or_else(|| names.first())
+        .copied()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn primary_name_falls_back_to_the_first_name() {
+        let record =
+            json!({"names": [{"value": "metre", "lang": "en"}, {"value": "mètre", "lang": "fr"}]});
+        assert_eq!(primary_name(&record, "en").unwrap()["value"], "metre");
+        assert_eq!(names_for(&record, "fr").len(), 1);
+    }
+
+    #[test]
+    fn primary_name_prefers_an_explicit_primary() {
+        let record = json!({"names": [{"value": "metre", "lang": "en"}, {"value": "meter", "lang": "en", "primary": true}]});
+        assert_eq!(primary_name(&record, "en").unwrap()["value"], "meter");
+    }
+}
