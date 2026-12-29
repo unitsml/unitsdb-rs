@@ -1,0 +1,3 @@
+# The data assets are SHA-256 sealed by data/manifest.json; keep their line
+# endings LF on every platform so the checked-out bytes match the seals.
+data/*.json text eol=lf
