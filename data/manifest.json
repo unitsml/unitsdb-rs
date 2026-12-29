@@ -2,31 +2,32 @@
   "schema": "unitsdb.canonical-projection/1",
   "producer": {
     "repository": "https://github.com/unitsml/unitsdb-ts",
-    "commit": "2f27dbd6a664fde498455159cccbf2fb2e78f154"
+    "commit": "8de5233aa09a0ef98397460f1d1b2f546cb1f990"
   },
   "asset_sha256": {
-    "unitsdb.json": "595e987112aed69d06ac2e68fda4b12e58266d5577ccd8cd8aa2cdc56eb765d4",
-    "lookup-index.json": "f8220386880fa997fd9f12e897af6b8865e6b4bef6446bc8261a8985815cae49"
+    "unitsdb.json": "c533a787fe76216825545a32ef58129d735f1f85e2c2f4bc97d086e0e5487bac",
+    "lookup-index.json": "3890eeb4c598be10b60fbd655d902ce31f6fedcf3abc17b1b0b30a1a74726c2f"
   },
   "tables": {
-    "units": 380,
+    "units": 448,
     "prefixes": 33,
     "dimensions": 93,
-    "quantities": 200,
+    "quantities": 202,
+    "unit_systems": 8,
     "currencies": 178,
     "scales": 5
   },
   "lookup_keys": {
-    "unit_symbol": 414,
-    "unit_id": 760,
-    "unit_uri": 429,
+    "unit_symbol": 466,
+    "unit_id": 1234,
+    "unit_uri": 478,
     "prefix_symbol": 33,
-    "prefix_id": 66,
+    "prefix_id": 90,
     "dimension_id": 92,
-    "quantity_id": 399,
+    "quantity_id": 401,
     "currency_code": 178,
     "currency_numeric": 178,
     "scale_id": 10,
-    "record_id": 1851
+    "record_id": 2358
   }
 }
