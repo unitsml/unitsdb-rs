@@ -224,10 +224,10 @@ mod tests {
     fn manifest_tables_match_the_bundled_dataset() {
         let manifest = manifest();
         let expected = [
-            (Collection::Units, "units", 448u64),
+            (Collection::Units, "units", 487u64),
             (Collection::Prefixes, "prefixes", 33),
-            (Collection::Dimensions, "dimensions", 93),
-            (Collection::Quantities, "quantities", 202),
+            (Collection::Dimensions, "dimensions", 95),
+            (Collection::Quantities, "quantities", 206),
             (Collection::UnitSystems, "unit_systems", 8),
             (Collection::Currencies, "currencies", 178),
             (Collection::Scales, "scales", 5),
@@ -263,15 +263,15 @@ mod tests {
         );
         assert_eq!(
             manifest["producer"]["commit"],
-            "8de5233aa09a0ef98397460f1d1b2f546cb1f990"
+            "dcf498fde11345f8a5059107c54ebf1e24ba5dbd"
         );
         assert_eq!(
             sha256_hex(DATASET_BYTES),
-            "c533a787fe76216825545a32ef58129d735f1f85e2c2f4bc97d086e0e5487bac"
+            "7782f40dd97c44d819e20b60cd706d3e18d65a07bc8172b51c3b5c87baf0d099"
         );
         assert_eq!(
             sha256_hex(INDEX_BYTES),
-            "3890eeb4c598be10b60fbd655d902ce31f6fedcf3abc17b1b0b30a1a74726c2f"
+            "4df88c844d59c8fa783f2db732ec42517dcf416772180f1a1d6b9ed30197be81"
         );
         assert_eq!(
             manifest["asset_sha256"]["unitsdb.json"],
@@ -284,11 +284,11 @@ mod tests {
     }
 
     #[test]
-    fn dataset_provenance_pins_unitsdb_v2_2_10() {
+    fn dataset_provenance_pins_unitsdb_v2_2_12() {
         let data = &provenance()["data"];
         assert_eq!(data["repository"], "https://github.com/unitsml/unitsdb");
-        assert_eq!(data["commit"], "351ec628f3227f96d108bca478e51f4308b46a6b");
-        assert_eq!(data["tag"], "v2.2.10");
+        assert_eq!(data["commit"], "75613c91e1562deae2767b3331447b3222cf32b1");
+        assert_eq!(data["tag"], "v2.2.12");
         assert_eq!(data["schema_version"], "2.3.0");
     }
 
@@ -389,7 +389,7 @@ mod tests {
                 })
                 .count()
         };
-        assert_eq!(count_with_type(Collection::Units, "iec-62720"), 258);
+        assert_eq!(count_with_type(Collection::Units, "iec-62720"), 347);
         assert_eq!(count_with_type(Collection::Units, "ucum"), 148);
         assert_eq!(count_with_type(Collection::Prefixes, "ucum"), 24);
         let metre = records(Collection::Units)
