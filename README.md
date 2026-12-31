@@ -1,8 +1,8 @@
 # UnitsDB for Rust
 
-The package embeds the source-pinned UnitsDB dataset (UnitsDB v2.2.10,
+The package embeds the source-pinned UnitsDB dataset (UnitsDB v2.2.12,
 schema 2.3.0, projected by unitsdb-ts at
-`8de5233aa09a0ef98397460f1d1b2f546cb1f990`) and the lookup results from its
+`dcf498fde11345f8a5059107c54ebf1e24ba5dbd`) and the lookup results from its
 TypeScript producer. `data/manifest.json` records the producer revision,
 SHA-256 seals, collection sizes, and lookup inventory.
 
