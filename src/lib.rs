@@ -224,10 +224,10 @@ mod tests {
     fn manifest_tables_match_the_bundled_dataset() {
         let manifest = manifest();
         let expected = [
-            (Collection::Units, "units", 487u64),
+            (Collection::Units, "units", 498u64),
             (Collection::Prefixes, "prefixes", 33),
-            (Collection::Dimensions, "dimensions", 95),
-            (Collection::Quantities, "quantities", 206),
+            (Collection::Dimensions, "dimensions", 96),
+            (Collection::Quantities, "quantities", 208),
             (Collection::UnitSystems, "unit_systems", 8),
             (Collection::Currencies, "currencies", 178),
             (Collection::Scales, "scales", 5),
@@ -263,15 +263,15 @@ mod tests {
         );
         assert_eq!(
             manifest["producer"]["commit"],
-            "dcf498fde11345f8a5059107c54ebf1e24ba5dbd"
+            "5d1975cb40d6d6f3bd8f2db9d12a27f5e7d474ab"
         );
         assert_eq!(
             sha256_hex(DATASET_BYTES),
-            "7782f40dd97c44d819e20b60cd706d3e18d65a07bc8172b51c3b5c87baf0d099"
+            "9007abb8af4841322611ae2c2ed8cbb561cb00bf7d42e23a8212b199cc2b8b44"
         );
         assert_eq!(
             sha256_hex(INDEX_BYTES),
-            "4df88c844d59c8fa783f2db732ec42517dcf416772180f1a1d6b9ed30197be81"
+            "b5e3501cc1760a3f9843ef368a894eb7a038af5e5e1f8de12ca3786a00eb7038"
         );
         assert_eq!(
             manifest["asset_sha256"]["unitsdb.json"],
@@ -284,11 +284,11 @@ mod tests {
     }
 
     #[test]
-    fn dataset_provenance_pins_unitsdb_v2_2_12() {
+    fn dataset_provenance_pins_unitsdb_v2_2_13() {
         let data = &provenance()["data"];
         assert_eq!(data["repository"], "https://github.com/unitsml/unitsdb");
-        assert_eq!(data["commit"], "75613c91e1562deae2767b3331447b3222cf32b1");
-        assert_eq!(data["tag"], "v2.2.12");
+        assert_eq!(data["commit"], "789d42e0ffd7ab334b28ba3ac333b6675293e200");
+        assert_eq!(data["tag"], "v2.2.13");
         assert_eq!(data["schema_version"], "2.3.0");
     }
 
