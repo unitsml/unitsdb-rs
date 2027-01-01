@@ -2,11 +2,11 @@
   "schema": "unitsdb.canonical-projection/1",
   "producer": {
     "repository": "https://github.com/unitsml/unitsdb-ts",
-    "commit": "5d1975cb40d6d6f3bd8f2db9d12a27f5e7d474ab"
+    "commit": "a1d85d528a118fbafe18efc2613e07f93109804b"
   },
   "asset_sha256": {
-    "unitsdb.json": "9007abb8af4841322611ae2c2ed8cbb561cb00bf7d42e23a8212b199cc2b8b44",
-    "lookup-index.json": "b5e3501cc1760a3f9843ef368a894eb7a038af5e5e1f8de12ca3786a00eb7038"
+    "unitsdb.json": "d6c63fe77df5843d4cd6fd42b0c5e085ffd6180327ed81c46f52eeb6a673a0b1",
+    "lookup-index.json": "dbbe56b1e19619d87f7bfcfc271672a2124fba9dbd607f65320b4adb95f76a54"
   },
   "tables": {
     "units": 498,
@@ -18,7 +18,7 @@
     "scales": 5
   },
   "lookup_keys": {
-    "unit_symbol": 516,
+    "unit_symbol": 520,
     "unit_id": 1373,
     "unit_uri": 483,
     "prefix_symbol": 33,
