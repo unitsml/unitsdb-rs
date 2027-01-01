@@ -1,6 +1,6 @@
 [package]
 name = "unitsdb-rs"
-version = "0.1.3"
+version = "0.1.4"
 repository = "https://github.com/unitsml/unitsdb-rs"
 edition = "2021"
 description = "Source-pinned UnitsDB register and lookup tables"

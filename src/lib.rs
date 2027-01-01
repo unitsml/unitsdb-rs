@@ -263,15 +263,15 @@ mod tests {
         );
         assert_eq!(
             manifest["producer"]["commit"],
-            "5d1975cb40d6d6f3bd8f2db9d12a27f5e7d474ab"
+            "a1d85d528a118fbafe18efc2613e07f93109804b"
         );
         assert_eq!(
             sha256_hex(DATASET_BYTES),
-            "9007abb8af4841322611ae2c2ed8cbb561cb00bf7d42e23a8212b199cc2b8b44"
+            "d6c63fe77df5843d4cd6fd42b0c5e085ffd6180327ed81c46f52eeb6a673a0b1"
         );
         assert_eq!(
             sha256_hex(INDEX_BYTES),
-            "b5e3501cc1760a3f9843ef368a894eb7a038af5e5e1f8de12ca3786a00eb7038"
+            "dbbe56b1e19619d87f7bfcfc271672a2124fba9dbd607f65320b4adb95f76a54"
         );
         assert_eq!(
             manifest["asset_sha256"]["unitsdb.json"],
@@ -287,9 +287,29 @@ mod tests {
     fn dataset_provenance_pins_unitsdb_v2_2_13() {
         let data = &provenance()["data"];
         assert_eq!(data["repository"], "https://github.com/unitsml/unitsdb");
-        assert_eq!(data["commit"], "789d42e0ffd7ab334b28ba3ac333b6675293e200");
-        assert_eq!(data["tag"], "v2.2.13");
+        assert_eq!(data["commit"], "1162623d34ff5b47433e81959d558f783860c1c2");
+        assert_eq!(data["tag"], "v2.2.14");
         assert_eq!(data["schema_version"], "2.3.0");
+    }
+
+    #[test]
+    fn restored_time_angle_compat_symbols_resolve() {
+        for (symbol, unit_id) in [
+            ("prime_min", "u:minute"),
+            ("'_min", "u:minute"),
+            ("dprime_s", "u:second"),
+            ("\"_s", "u:second"),
+        ] {
+            let record = find(Lookup::UnitSymbol, symbol).expect(symbol);
+            assert!(
+                record["identifiers"]
+                    .as_array()
+                    .expect("identifiers")
+                    .iter()
+                    .any(|identifier| identifier["id"] == unit_id),
+                "{symbol} must resolve to {unit_id}"
+            );
+        }
     }
 
     #[test]
